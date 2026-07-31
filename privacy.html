@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steadily — Privacy Policy</title>
+<meta name="description" content="Steadily's privacy policy: what the GLP-1 nutrition and medication tracker collects, why, who processes it, and how to delete it.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="back" href="/">← Steadily</a>
+<h1>Privacy Policy</h1>
+<p class="updated">Effective July 31, 2026 · Applies to the Steadily app (Android and iOS) and this website.</p>
+
+<div class="card">
+<p><strong>The short version:</strong> everything you log — meals, medication doses, symptoms, weight — is stored on your device by default, and Steadily works fully offline with no account required. The only things that ever leave your phone are a meal photo or description if you turn on AI scanning, a barcode number if you scan one, anonymous usage counts, and your subscription status. We run no ads, use no advertising SDK, and never sell or share your data for advertising.</p>
+</div>
+
+<h2>What Steadily is</h2>
+<p>Steadily is a self-tracking app for people on GLP-1 medications (semaglutide, tirzepatide, and similar). It logs meals, protein, medication doses and injection sites, side effects, weight, and body composition, and turns that into simple trends and a PDF you can bring to your prescriber.</p>
+<p><strong>Steadily is not a medical device and does not provide medical advice, diagnosis, or treatment.</strong> It never recommends a dose or a change to your treatment. Talk to your prescriber about your medication.</p>
+
+<h2>What we collect, and where it lives</h2>
+<p><strong>On your device (the default for everything):</strong> meals and portions, meal photos (only if you choose to keep them), medication name/dose/injection site and timing, side effects you log, weight and body-fat entries, water intake, and your app settings. This is stored in the app's private local storage. Steadily is fully functional offline and does not require creating an account.</p>
+<p><strong>Apple Health (iPhone only, optional, read-only):</strong> if you connect it, Steadily reads your weight, body fat, and workouts to power trends and a "how much of your loss was fat vs. muscle" insight. This is read-only — Steadily never writes to Apple Health or iCloud, never shares this data with anyone else, and never uses it for advertising. (This integration is not part of the current Android release.)</p>
+<p><strong>AI meal scanning (optional — off until you say yes):</strong> before your first scan, Steadily asks you to explicitly agree. If you photograph a meal, the photo is resized and re-encoded on your phone — which strips location (EXIF/GPS) data — before anything is sent anywhere. The photo or your typed description is then sent to Steadily's backend, which forwards it to Anthropic's Claude AI models to estimate calories, protein, and fiber. You choose, per scan, whether to keep the photo (stored in a private folder tied only to that scan) or have it analyzed and immediately discarded. Free scans are limited to 3/day; unlimited manual, barcode, and text logging is always free.</p>
+<p><strong>Barcode scans:</strong> the barcode number is sent directly from your phone to OpenFoodFacts, a free public food database, to look up nutrition facts. No Steadily account or server is involved in that specific lookup.</p>
+<p><strong>Voice logging (where available):</strong> your speech is converted to text entirely on your device. Audio is never uploaded, transmitted, or stored anywhere.</p>
+<p><strong>Purchases:</strong> Steadily+ subscriptions are billed through Google Play. RevenueCat tracks which plan is active on your account so the app can unlock the right features. Neither Google Play nor RevenueCat receives your meals, medication log, or any other health data.</p>
+<p><strong>What we never ask for:</strong> your precise or approximate location (the permission is blocked at the app level, not just unused), access to your photo library (the camera can only take a new picture, not browse existing ones), contacts, or SMS.</p>
+
+<h2>Your health and medication data, specifically</h2>
+<p>We know this is the sensitive part. Medication name, dose, injection site and timing, side effects, weight, and body-fat entries are stored locally on your device by default and are not transmitted anywhere unless a specific feature you use requires it (for example, the photo or text you submit for AI meal analysis, above). Our product-analytics tool only ever receives that <em>an</em> event happened — "a shot was logged," "a meal was logged" — never the medication, dose, weight value, or any other content.</p>
+
+<h2>Who processes data for us</h2>
+<ul>
+<li><strong>Supabase</strong> — our database, file storage, and backend functions (U.S. region). Runs the optional AI-scan backend and enforces that every user can only ever read or write their own rows.</li>
+<li><strong>Anthropic</strong> — analyzes the specific meal photo or text you submit for AI scanning, to estimate nutrition. Receives only that one photo or description per scan.</li>
+<li><strong>RevenueCat</strong> — tracks which Steadily+ plan is active on your account. Receives a purchase/subscription identifier, not health data.</li>
+<li><strong>Google Play</strong> — processes your subscription payment. Steadily never sees or stores your card details.</li>
+<li><strong>PostHog</strong> — receives anonymous product-usage events from a fixed, reviewed list of event names (e.g., "onboarding completed," "meal logged") and a small set of non-health properties. Health values and free text are never included — this is enforced in code, not just policy.</li>
+<li><strong>OpenFoodFacts</strong> — receives the barcode number when you scan one, sent directly from your phone.</li>
+<li><strong>USDA FoodData Central</strong> — occasionally receives a food name (not linked to you) to double-check an AI estimate.</li>
+</ul>
+<p>None of these are advertising or data-broker companies. Steadily has no advertising SDK of any kind, and we do not sell or rent your data to anyone, ever.</p>
+
+<h2>How long we keep it</h2>
+<p>Data on your device stays until you delete it or uninstall the app. Data that ever reaches our backend (only created by using AI scanning or similar features) is kept only as long as needed to provide that feature, and is purged within 30 days of a deletion request, including from backups.</p>
+
+<h2>Your controls</h2>
+<ul>
+<li><strong>Export:</strong> Settings → Export gives you a full JSON or CSV copy of your data, free, anytime.</li>
+<li><strong>Delete everything:</strong> Settings → "Delete all my data" wipes your device immediately. Any copy on our servers (created only if you used AI scanning or a similar feature) is purged within 30 days, photos included.</li>
+<li><strong>Photo choice:</strong> before every AI scan you choose "store" or "analyze &amp; discard."</li>
+<li><strong>App Lock:</strong> optional biometric lock (Face ID / fingerprint) for the app itself, handled by your device's own operating system — Steadily never receives your biometric data.</li>
+</ul>
+<p>You can also reach us directly (below) to ask what we hold or to request deletion.</p>
+
+<h2>Security</h2>
+<p>Data sent over the network is encrypted in transit (TLS). Our database enforces row-level security on every table, so the backend structurally cannot return one user's data to another user's request. Photos are kept in a private storage folder scoped to the specific scan, not a public bucket. No privileged server key is ever built into the app itself.</p>
+
+<h2>Children</h2>
+<p>Steadily is intended for adults managing a prescribed GLP-1 medication and is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has provided us data, contact us and we will remove it.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we make a material change to how Steadily handles data, we will update the effective date above and, where appropriate, note it in the app before the change takes effect.</p>
+
+<h2>Not medical advice — again, because it matters</h2>
+<p>Steadily is a self-tracking tool, not a medical device. It does not diagnose, treat, or provide medical, dosing, or treatment advice. Always talk to your prescriber about your treatment.</p>
+
+<h2>Contact</h2>
+<!--email_off-->
+<p>Steadily is made by Synergy Software Solutions (Pranay Pandya). Questions, data requests, or deletion requests: <a href="mailto:synergysoftwaresolutions3@gmail.com">synergysoftwaresolutions3@gmail.com</a></p>
+<!--/email_off-->
+
+<footer>
+<p>© 2026 Synergy Software Solutions. This policy applies to the Steadily app and this website.</p>
+</footer>
+</body>
+</html>
