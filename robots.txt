@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://steadily-privacy.pages.dev/sitemap.xml
